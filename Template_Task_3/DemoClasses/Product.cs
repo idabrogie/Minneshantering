@@ -2,10 +2,21 @@
 
 public class Product
 {
+    private int _stock;
     public string Code { get; set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+    public int Stock 
+    {
+        get;
+        set
+        {
+            if (value > 0)
+            {
+                field = value;
+            }
+        } 
+    }
 
     public Product(string code, string name, decimal price, int stock)
     {
