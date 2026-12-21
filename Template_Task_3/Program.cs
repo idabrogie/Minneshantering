@@ -172,9 +172,11 @@ internal class Program
         decimal stockworth = 0;
         foreach (var key in products.Keys)
         {
-            Console.WriteLine(key.ToString());
+            Console.WriteLine(products[key].ToString());
             stockworth += products[key].Price * products[key].Stock;
         }
+
+
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
@@ -183,21 +185,27 @@ internal class Program
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
-        
-
-        // TODO:
         // Hämta produktens code
+        string productCode = InputHelpers.ReadString("Ange produktkod:");
         // Gör koden till stora bokstäver med .ToUpper()
-        // Slå upp produkten med TryGetValue
-        // Om produkten finns, skriv ut den.
-        // Om produkten saknas, skriv ett felmeddelande.
+        productCode = productCode.ToUpper();
+        Product product;
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        // Slå upp produkten med TryGetValue
+        if (products.TryGetValue(productCode, out product))
+        {
+            // Om produkten finns, skriv ut den.
+            Console.WriteLine(product.ToString());
+        }
+        else
+        {
+            // Om produkten saknas, skriv ett felmeddelande.
+            Console.WriteLine($"Ingen produkt med produkt kod: {productCode}");
+        }
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: TryGetValue hanterar att nyckeln inte finns i dictionaryn utan att krascha. Uppslag med ogilitg nycket ger en krasch.");
     }
 
     static void AddProduct()
