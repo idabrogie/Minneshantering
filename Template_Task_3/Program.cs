@@ -153,31 +153,32 @@ internal class Program
 
     static void SeedProducts()
     {
-        // Exempel på hur du lägger till en produkt i dictionaryn:
-        // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
-        //
-        // TODO:
-        // Lägg till minst 10 produkter i products-dictionaryn.
-        // Välj egna koder, namn, priser och lagersaldon.
-
-
-    }
+        products["SAFT"] = new Product("SAFT", "Saft", 10.00m, 30);
+        products["BANAN"] = new Product("BANAN", "Banan", 5.00m, 150);
+        products["ÄPPLE"] = new Product("ÄPPLE", "Äpple", 5.00m, 50);
+        products["BULLE"] = new Product("BULLE", "Kanelbulle", 25.00m, 100);
+        products["LUSSEKATT"] = new Product("LUSSEKATT", "Lussekatt", 35.00m, 75);
+        products["PEPPARKAKA"] = new Product("PEPPARKAKA", "Pepparkaka", 10.00m, 150);
+        products["SOCKERVADD"] = new Product("SOCKERVADD", "Sockervadd", 30.00m, 45);
+        products["GLÖGG"] = new Product("GLÖGG", "Glögg", 20.00m, 50);
+        products["KÄRLEKSMUMS"] = new Product("KÄRLEKSMUMS", "Kärleksmums", 35.00m, 50);
+        products["PEPPARKAKSHUS"] = new Product("PEPPARKAKSHUS", "Pepparkakshus", 115.00m, 25);
+     }
 
     static void PrintProducts()
     {
         Console.WriteLine("=== Produkter ===");
 
-        // TODO:
-        // Loopa igenom dictionaryn products.
-        // Skriv ut varje produkt.
-        // Räkna även ut totalt lagervärde.
-        // Lagervärde för en produkt:
-        // product.Price * product.Stock
-
+        decimal stockworth = 0;
+        foreach (var key in products.Keys)
+        {
+            Console.WriteLine(key.ToString());
+            stockworth += products[key].Price * products[key].Stock;
+        }
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Det ger en enkel uppslagning för varje produkt");
     }
 
     static void FindProduct()
