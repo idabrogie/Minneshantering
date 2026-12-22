@@ -369,26 +369,44 @@ internal class Program
 
     static void SellProduct()
     {
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
-        // Läs in produktkod.
-        // Slå upp produkten med TryGetValue.
-        // Kontrollera att produkten finns i lager (Stock > 0).
-        // Minska produktens Stock med 1.
-        // Skapa ett Sale-objekt med produktinfo och kundens namn.
-        // Lägg Sale-objektet på saleHistory med Push.
-        // Lägg till ett loggmeddelande i logMessages.
+
+        if (customerQueue.Count < 1)
+        {
+            Console.WriteLine("Kön är tom.");
+            return;
+        }
+
+        Customer customer = customerQueue.Peek();
+        string productCode = InputHelpers.ReadString("Ange produktkod:").ToUpper();
+
+        if (products.TryGetValue(productCode, out Product product))
+        {
+            if (!(product.Stock > 0))
+            {
+                Console.WriteLine($"{product.Name} är slut på lager.");
+                return;
+            }
+            int newStock = product.Stock;
+            newStock--;
+            product.Stock = newStock;
+            Sale sale = new Sale(product.Code, product.Name, product.Price, customer.Name);
+            saleHistory.Push(sale);
+
+            logMessages.Add($"{sale.ToString()}");
+
+
+        }
+
         //
         // Extra:
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        Console.WriteLine("Kunden ska tas bort från kön när kunden har handlat klart.");
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: vi sparar försäljingnar i en stack för att kunna ångra senaste köpet.");
     }
 
     static void UndoLastSale()
@@ -434,11 +452,19 @@ internal class Program
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        if (!(logMessages.Count() > 0))
+        {
+            Console.WriteLine("Inga loggmeddelanden finns.");
+        }
+
+        foreach (var log in logMessages)
+        {
+            Console.WriteLine(log);
+        }
 
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: för att vi endast behöver håll ordning på vilket objekt som las till i vilken ordning.");
     }
 
     static void ListLab()

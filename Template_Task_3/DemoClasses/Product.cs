@@ -11,7 +11,7 @@ public class Product
         get;
         set
         {
-            if (value > 0)
+            if (value > -1)
             {
                 field = value;
             }
