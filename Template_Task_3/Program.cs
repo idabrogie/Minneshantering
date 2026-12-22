@@ -21,8 +21,7 @@ internal class Program
     static string ReadLine => Console.ReadLine() ?? string.Empty;
 
     static void Main(string[] args)
-    {
-        //ToDo implementera 
+    { 
         SeedProducts();
 
         bool running = true;
@@ -440,9 +439,6 @@ internal class Program
             Console.Write(item);
         }
         Console.WriteLine();
-        // TODO:
-        // Läs in en text från användaren.
-        // Skriv ut texten bakofram använd en lämplig collektion.
     }
 
     #endregion
@@ -456,10 +452,6 @@ internal class Program
     static void PrintLog()
     {
         Console.WriteLine("=== Logg ===");
-
-        // TODO:
-        // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
-        // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
         if (!(logMessages.Count() > 0))
         {
@@ -500,27 +492,40 @@ internal class Program
         PrintListInfo(shoppingList, "Efter Yoghurt");
 
         shoppingList.Remove("Smör");
+        shoppingList.Remove("Ost");
         PrintListInfo(shoppingList, "Efter Remove");
 
-        // TODO:
-        // Lägg till minst 4 egna varor med en loop.
-        // Skriv ut hela listan.
+        List<string> productToShop = new List<string> { "Havremjölk", "Fisk-ish-pinnar", "Fejkon", "Kålrot" };
+
+        for (int i = 0; i < productToShop.Count; i++)
+        {
+            shoppingList.Add(productToShop[i]);
+        }
+
+        Console.WriteLine("Slutlig shoppinglista:");
+        foreach (string shoppingItem in shoppingList)
+        {
+            Console.WriteLine(shoppingItem);
+        }
+
+        PrintListInfo(shoppingList, "Efter ytterligare 4 produkter att shoppa");
+
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Count betyder antal objekt i listan");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: Capacity visar hur många objekt listan kan lagra.");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: Capacity ökar med antal byte i steg om fyra. Den ökar när den har behov av det.");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: Capacity minskar inte när object tas bort.");
     }
 
     static void PrintListInfo(List<string> list, string message)
