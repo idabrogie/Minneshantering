@@ -244,6 +244,11 @@ internal class Program
             {
                 product.Stock = newStock;
             }
+            else
+            {
+                Console.WriteLine("Ogiltigt värde på nytt lagersaldo.");
+                return;
+            }
             Console.WriteLine(product.ToString());
             logMessages.Add($"Update {productCode} with new in stock to {newStock}");
         }
