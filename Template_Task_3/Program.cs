@@ -310,35 +310,35 @@ internal class Program
     // ============================================================
 
     static void AddCustomerToQueue()
-    {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
-        // TODO:
-        // Läs in kundens namn (använd InputHelpers.ReadString).
-        // Skapa ett Customer-objekt med namnet.
-        // Lägg kunden i customerQueue med Enqueue.
-        // Skriv ut att kunden lagts till och vilken plats i kön de har.
-        // Lägg till ett loggmeddelande i logMessages.
+    {        
+        string newCustomerName = InputHelpers.ReadString("Ange namn på kund:");
+        Customer newCustomer = new Customer(newCustomerName);
+        customerQueue.Enqueue(newCustomer);
+        string logMessage = $"Ny kund {newCustomer.ToString()} har lagts till med köplats {customerQueue.Count}";
+        Console.WriteLine(logMessage);
+        logMessages.Add(logMessage);
 
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: FIFO betyder first in first out");
     }
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
-        // TODO:
-        // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Dequeue för att ta bort och hämta den första kunden.
-        // Skriv ut vilken kund som blev betjänad.
-        // Lägg till ett loggmeddelande i logMessages.
+        if (customerQueue.Count < 1)
+        {
+            Console.WriteLine("Kön är tom.");
+            return;
+        }
 
+        Customer customer = customerQueue.Dequeue();
+        string logMessage = $"{customer} belv betjänad.";
+        Console.WriteLine(logMessage);
+        logMessages.Add(logMessage);
+        
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: En kö passar bättre än stack här eftersom kön tar First In First Out. dvs den som kommer först blir betjänad först.");
     }
 
     static void PrintCustomerQueue()
