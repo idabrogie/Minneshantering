@@ -280,18 +280,23 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
-        // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
-        // Samma fyra produkter och priser som i GetPriceBad ska finnas.
-        // Använd TryGetValue för att slå upp priset.
-        // Returnera priset om koden finns, annars -1.
-        //
-        // Jämför sedan de två metoderna — vad händer om du behöver lägga till
-        // en femte produkt? Vilken metod är enklare att utöka?
+
+        Dictionary<string, int> prices = new Dictionary<string, int>
+        {
+            { "KAF", 15 },
+            { "TE", 15 },
+            { "BUL",18 },
+            { "MCK", 35 }
+        };
+
+        if (prices.TryGetValue(code, out int price))
+        {
+            return price;
+        }
 
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: en dictionary-lösning är snabbare att slå i eftersom den inte behöver gå igenom alla fall och jämföra för att hitta rätt.");
 
         return -1;
     }
