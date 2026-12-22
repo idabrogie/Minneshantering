@@ -409,26 +409,37 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
+        if (saleHistory.Count < 1)
+        {
+            Console.WriteLine("Inga köpta varor.");
+            return;
+        }
 
-        // TODO:
-        // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
-        // Om den inte är tom:
-        // Använd Pop för att hämta och ta bort senaste försäljningen.
-        // Slå upp produkten i products med försäljningens ProductCode.
-        // Öka produktens Stock med 1.
-        // Logga vad som ångrades i logMessages.
+        Sale returnSale = saleHistory.Pop();
+        Product product = products[returnSale.ProductCode];
+        int newStock = product.Stock;
+        newStock++; 
+        product.Stock = newStock;
+
+        logMessages.Add($"{returnSale.ProductCode} returnerade {returnSale.ProductName} för {returnSale.Price}");
 
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: LIFO betyder: Last in first out");
     }
 
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
 
+        string text = InputHelpers.ReadString("Ange en text:");
+        char[] characters = text.ToCharArray();
+
+        foreach (var item in characters.Reverse())
+        {
+            Console.Write(item);
+        }
+        Console.WriteLine();
         // TODO:
         // Läs in en text från användaren.
         // Skriv ut texten bakofram använd en lämplig collektion.
