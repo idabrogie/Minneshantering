@@ -392,9 +392,7 @@ internal class Program
             Sale sale = new Sale(product.Code, product.Name, product.Price, customer.Name);
             saleHistory.Push(sale);
 
-            logMessages.Add($"{sale.ToString()}");
-
-
+            logMessages.Add($"{sale}");
         }
 
         //
